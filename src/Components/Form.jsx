@@ -36,7 +36,6 @@ function Form() {
       const gameMarkdown = await getGameRecommendationsMistral(genres);
       setRecommendations(gameMarkdown);
       setGenres([]);
-      setError(null);
     } catch (error) {
       console.error("Error in getGame:", error);
       setError("Failed to fetch game recommendations. Please try again.");
