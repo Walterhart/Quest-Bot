@@ -47,8 +47,8 @@ function Form() {
   // This function removes a genre from the genres list by its index
   // Takes an index as a parameter
   // Updates the genres state by filtering out the genre at the specified index
-  const removeGenre = (index) =>{
-    setGenres((prevGenres) => prevGenres.filter((_, i) => i !== index));
+  const removeGenre = (genreToRemove) =>{
+    setGenres((prevGenres) => prevGenres.filter((genre) => genre !== genreToRemove));
   }
 
   return (

@@ -3,13 +3,13 @@ import { IoClose } from 'react-icons/io5';
 
 export default function GameGenreSection(props) {
 
-  const gameGenreList = props.genres.map((genre, index) => (
-    <li key={index}>
+  const gameGenreList = props.genres.map((genre) => (
+    <li key={genre}>
       <div className="genre-item">
         <span className="genre-text">{genre}</span>
         <button 
           className="remove-genre-btn" 
-          onClick={() => props.removeGenre(index)}  
+          onClick={() => props.removeGenre(genre)}  
           aria-label={`Remove ${genre} genre`} 
           title={`Remove ${genre} genre`}
         >
