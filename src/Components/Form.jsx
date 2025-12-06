@@ -6,18 +6,37 @@ import { getGameRecommendationsMistral } from "../../ai";
 function Form() {
   const [genres, setGenres] = useState([]);
   const [recommendations, setRecommendations] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const handleSubmit = (formData) => {
     const genre = formData.get("genre").trim();
 
-    if (genre === "") return;
-    if (genres.includes(genre)) return;
+    if (genre === "") {
+      setError("Please enter a genre.");
+      return;
+    }
+    if (genres.includes(genre)) {
+      setError(`"${genre}" is already added.`);
+      return;
+    }
     setGenres((prevGenres) => [...prevGenres, genre.trim()]);
+    setError(null);
   };
 
   async function getGame() {
-    const gameMarkdown = await getGameRecommendationsMistral(genres);
-    setRecommendations(gameMarkdown);
+    try {
+      setIsLoading(true);
+      const gameMarkdown = await getGameRecommendationsMistral(genres);
+      setRecommendations(gameMarkdown);
+      setGenres([]);
+      setError(null);
+    } catch (error) {
+      console.error("Error in getGame:", error);
+      setError("Failed to fetch game recommendations. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -32,9 +51,12 @@ function Form() {
         <button type="submit">Submit</button>
       </form>
 
+      {error ? <p className="error-message">{error}</p> : null}
+
       {genres.length > 0 ? (
         <GameGenreSection genres={genres} fetchGameRecommendations={getGame} />
       ) : null}
+      {isLoading ? <p>Loading...</p> : null}
       {recommendations ? (
         <ReccomendGameField recommendations={recommendations} />
       ) : null}

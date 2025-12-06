@@ -142,3 +142,9 @@ ul.games-list > li {
 .suggested-game-container ul li, .suggested-game-container ol li {
     margin-bottom: 8px;
 }
+
+.error-message{
+    color: #B91C1C;
+    margin-top: 10px;
+    text-align: center;
+}
