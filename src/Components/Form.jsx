@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import ReccomendGameField from "./ReccomendGameField";
 import GameGenreSection from "./GameGenreSection";
 import { getGameRecommendationsMistral } from "../../ai";
+import Loading from "./Loading";
 
 function Form() {
   const [genres, setGenres] = useState([]);
@@ -26,6 +27,7 @@ function Form() {
 
   async function getGame() {
     try {
+      setRecommendations("");
       setIsLoading(true);
       const gameMarkdown = await getGameRecommendationsMistral(genres);
       setRecommendations(gameMarkdown);
@@ -56,7 +58,7 @@ function Form() {
       {genres.length > 0 ? (
         <GameGenreSection genres={genres} fetchGameRecommendations={getGame} />
       ) : null}
-      {isLoading ? <p>Loading...</p> : null}
+      {isLoading ? <Loading /> : null}
       {recommendations ? (
         <ReccomendGameField recommendations={recommendations} />
       ) : null}
