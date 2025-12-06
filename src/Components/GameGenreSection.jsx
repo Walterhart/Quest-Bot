@@ -2,6 +2,7 @@ import { IoClose } from 'react-icons/io5';
 
 
 export default function GameGenreSection(props) {
+
   const gameGenreList = props.genres.map((genre, index) => (
     <li key={index}>
       <div className="genre-item">
@@ -24,7 +25,7 @@ export default function GameGenreSection(props) {
       <ul className="games-list" aria-live="polite">
         {gameGenreList}
       </ul>
-      {gameGenreList.length > 3 ? (
+      {props.genres.length > 3 ? (
         <div className="get-game-container">
           <div>
             <h3>Ready for a reccomended game?</h3>
