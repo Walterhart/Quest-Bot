@@ -9,7 +9,9 @@ function Form() {
   const [recommendations, setRecommendations] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  
 
+  // This function handles the form submission to add a new genre
   const handleSubmit = (formData) => {
     const genre = formData.get("genre").trim();
 
@@ -25,7 +27,9 @@ function Form() {
     setError(null);
   };
 
-  async function getGame() {
+  // This function fetches game recommendations based on the current genres
+  // It updates the recommendations state with the fetched data
+ const getGame = async () => {
     try {
       setRecommendations("");
       setIsLoading(true);
@@ -39,6 +43,13 @@ function Form() {
     } finally {
       setIsLoading(false);
     }
+  }
+
+  // This function removes a genre from the genres list by its index
+  // Takes an index as a parameter
+  // Updates the genres state by filtering out the genre at the specified index
+  const removeGenre = (index) =>{
+    setGenres((prevGenres) => prevGenres.filter((_, i) => i !== index));
   }
 
   return (
@@ -56,7 +67,7 @@ function Form() {
       {error ? <p className="error-message">{error}</p> : null}
 
       {genres.length > 0 ? (
-        <GameGenreSection genres={genres} fetchGameRecommendations={getGame} />
+        <GameGenreSection genres={genres} fetchGameRecommendations={getGame} removeGenre={removeGenre} />
       ) : null}
       {isLoading ? <Loading /> : null}
       {recommendations ? (

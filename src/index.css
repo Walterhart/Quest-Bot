@@ -29,6 +29,12 @@ header > h1 {
     text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
 main {
     padding: 30px 30px 10px;
 }
@@ -71,11 +77,42 @@ main {
 
 ul.games-list {
     margin-bottom: 48px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid rgba(196, 181, 253, 0.3);
+    box-shadow: 0px 4px 6px -1px rgba(139, 92, 246, 0.1), 0px 2px 4px -1px rgba(139, 92, 246, 0.06);
+    list-style: none;
 }
 
-ul.games-list > li {
-    color: #4C1D95;
-    line-height: 28px;
+.games-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.games-list > li:last-child {
+  margin-bottom: 0;
+}
+
+.genre-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: transparent;
+  border-radius: 6px;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+}
+
+.genre-text {
+  flex-grow: 1;
+  color: #5B21B6;
+  font-weight: 500;
 }
 
 .get-game-container {
@@ -119,6 +156,23 @@ ul.games-list > li {
 .get-game-container button:hover {
     transform: translateY(-1px);
     box-shadow: 0px 4px 8px rgba(139, 92, 246, 0.4);
+}
+
+.remove-genre-btn {
+    background: #EF4444;
+    border: none;
+    cursor: pointer;
+    color: white;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.remove-genre-btn:hover {
+    background-color: #DC2626;
+    transform: scale(1.1);
 }
 
 .suggested-game-container {
@@ -168,8 +222,14 @@ ul.games-list > li {
   animation: spin 1s linear infinite;
 }
 
+.loading-text {
+  margin-top: 15px;
+  font-size: 1rem;
+  color: #4C1D95;
+}
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
+

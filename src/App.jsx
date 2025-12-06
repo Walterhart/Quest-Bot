@@ -7,9 +7,11 @@ function App() {
     <>
       <div>
         <Header/> 
-        <main>
-          <Form/>
-        </main> 
+        <div className="container">
+          <main>
+            <Form/>
+          </main> 
+        </div>
       </div>
     </>
   )
