@@ -5,14 +5,12 @@ function App() {
 
   return (
     <>
-      <div>
         <Header/> 
         <div className="container">
           <main>
             <Form/>
           </main> 
         </div>
-      </div>
     </>
   )
 }
